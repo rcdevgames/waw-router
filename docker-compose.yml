@@ -1,0 +1,23 @@
+services:
+  waw-router:
+    build: .
+    container_name: waw-router
+    restart: unless-stopped
+    user: "1000:1000"
+    networks:
+      - waw_bridge
+    ports:
+      - "38600:38600"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:38600/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  waw_bridge:
+    external: true

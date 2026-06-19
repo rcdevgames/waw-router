@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">Models</h4>
+    <button class="btn btn-blue" onclick="openModelModal()"><i class="bi bi-plus-lg me-1"></i>Tambah Model</button>
+</div>
+<div id="modelsList"></div>
+
+<!-- MODAL: Add/Edit Model -->
+<div class="modal fade" id="modelModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-content-custom">
+            <div class="modal-header modal-header-custom">
+                <h5 class="modal-title" id="modelModalTitle">Tambah Model</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="modelId">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted-custom">Model Name</label>
+                        <input type="text" class="form-control form-control-custom" id="modelName" placeholder="e.g. wawaw-pro" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted-custom">Display Name</label>
+                        <input type="text" class="form-control form-control-custom" id="modelDisplayName" placeholder="e.g. Wawaw Pro">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Description</label>
+                    <input type="text" class="form-control form-control-custom" id="modelDescription" placeholder="Deskripsi model">
+                </div>
+                <div class="mb-2 d-flex justify-content-between align-items-center">
+                    <label class="form-label text-muted-custom mb-0">Provider Mapping (fallback order)</label>
+                    <button type="button" class="btn btn-outline-blue btn-sm-custom" onclick="addModelEntry()"><i class="bi bi-plus-lg me-1"></i>Tambah Provider</button>
+                </div>
+                <div id="modelEntries" class="d-flex flex-column gap-2 mb-3"></div>
+            </div>
+            <div class="modal-footer modal-footer-custom">
+                <button type="button" class="btn btn-outline-blue" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-blue" onclick="saveModel()">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>

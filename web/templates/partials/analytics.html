@@ -1,0 +1,63 @@
+<h4 class="mb-4">Analytics</h4>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card-custom p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="background:rgba(6,182,212,.15); width:48px; height:48px;">
+                    <i class="bi bi-send text-info" style="font-size:1.5rem;"></i>
+                </div>
+                <div>
+                    <div class="text-muted-custom" style="font-size:.75rem;">Total Requests</div>
+                    <div class="fw-bold" id="analyticsTotalReqs" style="font-size:1.5rem;">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-custom p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="background:rgba(34,197,94,.15); width:48px; height:48px;">
+                    <i class="bi bi-arrow-down-circle text-success" style="font-size:1.5rem;"></i>
+                </div>
+                <div>
+                    <div class="text-muted-custom" style="font-size:.75rem;">Total Input Tokens</div>
+                    <div class="fw-bold text-success" id="analyticsTokensIn" style="font-size:1.5rem;">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-custom p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="background:rgba(249,115,22,.15); width:48px; height:48px;">
+                    <i class="bi bi-arrow-up-circle" style="font-size:1.5rem; color:#f97316;"></i>
+                </div>
+                <div>
+                    <div class="text-muted-custom" style="font-size:.75rem;">Total Output Tokens</div>
+                    <div class="fw-bold" id="analyticsTokensOut" style="font-size:1.5rem;">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<h6 class="mb-3"><i class="bi bi-diagram-3 me-2"></i>Per-Model Usage</h6>
+<div class="row g-3 mb-4" id="analyticsModelCards"></div>
+<h6 class="mb-3 mt-4"><i class="bi bi-clock-history me-2"></i>Recent Requests</h6>
+<div class="card-custom">
+    <div class="table-responsive">
+        <table class="table table-custom table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Provider</th>
+                    <th>In Tokens</th>
+                    <th>Out Tokens</th>
+                    <th>Latency</th>
+                    <th>Status</th>
+                    <th>When</th>
+                </tr>
+            </thead>
+            <tbody id="analyticsRecentTable"><tr><td colspan="7" class="text-center text-muted-custom">Memuat...</td></tr></tbody>
+        </table>
+    </div>
+</div>

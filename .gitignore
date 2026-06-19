@@ -1,0 +1,38 @@
+# Binaries
+9router-go
+9router-go.exe
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Build output
+tmp/
+build/
+
+# Database
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Environment
+.env
+
+# Go
+vendor/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Air
+.air.toml

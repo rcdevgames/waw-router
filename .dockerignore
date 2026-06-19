@@ -1,0 +1,6 @@
+.git
+*.md
+waw-router
+data/
+scripts/
+.env.example

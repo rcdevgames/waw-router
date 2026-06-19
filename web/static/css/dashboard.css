@@ -1,0 +1,69 @@
+/* ═══ WAW Router Dashboard Styles ═══ */
+
+:root { --bg-dark: #0f172a; --bg-card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; }
+body { background: var(--bg-dark); color: var(--text); min-height: 100vh; padding-top: 56px; }
+
+/* Header/Navbar */
+.topbar { background: var(--bg-card); border-bottom: 1px solid var(--border); position: fixed; top: 0; left: 0; right: 0; z-index: 1050; height: 56px; }
+.topbar .brand { font-size: 1.1rem; font-weight: 800; color: #3b82f6; text-decoration: none; }
+.topbar .brand:hover { color: #60a5fa; }
+.topbar .btn-hamburger { background: none; border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: .25rem .5rem; font-size: 1.2rem; }
+.topbar .btn-hamburger:hover { background: rgba(59,130,246,.1); }
+.topbar .user-info { color: var(--muted); font-size: .85rem; }
+
+/* Sidebar */
+.sidebar { background: var(--bg-card); border-right: 1px solid var(--border); min-height: calc(100vh - 56px); position: fixed; top: 56px; left: 0; width: 240px; z-index: 1040; transition: transform .2s ease; overflow-y: auto; }
+.sidebar .nav-link { color: var(--muted); border-radius: 8px; margin: 2px 8px; }
+.sidebar .nav-link:hover, .sidebar .nav-link.active { background: rgba(59,130,246,.15); color: #60a5fa; }
+
+/* Overlay for mobile */
+.sidebar-overlay { display: none; position: fixed; top: 56px; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.5); z-index: 1035; }
+.sidebar-overlay.show { display: block; }
+
+/* Main content */
+.main-content { margin-left: 240px; padding: 1.5rem; }
+
+/* Mobile */
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.show { transform: translateX(0); }
+    .main-content { margin-left: 0; }
+}
+
+/* Cards & tables */
+.card-custom { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; }
+.table-custom { color: var(--text); }
+.table-custom thead th { background: rgba(59,130,246,.1); color: #93c5fd; border-color: var(--border); }
+.table-custom tbody td { border-color: var(--border); vertical-align: middle; }
+.badge-active { background: #16a34a; }
+.badge-inactive { background: #6b7280; }
+.btn-blue { background: #3b82f6; color: #fff; border: none; }
+.btn-blue:hover { background: #2563eb; color: #fff; }
+.btn-outline-blue { border: 1px solid #3b82f6; color: #60a5fa; }
+.btn-outline-blue:hover { background: rgba(59,130,246,.15); color: #60a5fa; }
+.btn-danger { background: #dc2626; border: none; }
+.btn-danger:hover { background: #b91c1c; }
+.btn-sm-custom { padding: .25rem .75rem; font-size: .8rem; }
+.form-control-custom { background: var(--bg-dark); border: 1px solid var(--border); color: var(--text); }
+.form-control-custom:focus { background: var(--bg-dark); border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.2); color: var(--text); }
+.form-select-custom { background: var(--bg-dark); border: 1px solid var(--border); color: var(--text); }
+.form-select-custom:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.2); }
+.text-muted-custom { color: var(--muted); }
+.modal-content-custom { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); }
+.modal-header-custom { border-bottom: 1px solid var(--border); }
+.modal-footer-custom { border-top: 1px solid var(--border); }
+.toast-custom { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); }
+::placeholder { color: #475569 !important; }
+
+/* Tag input */
+.tag-input-container { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 10px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; min-height: 42px; cursor: text; }
+.tag-input-container:focus-within { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.2); }
+.tag-input-container .tag-badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(59,130,246,.2); color: #60a5fa; border-radius: 4px; padding: 2px 8px; font-size: .8rem; }
+.tag-input-container .tag-badge .tag-remove { cursor: pointer; font-size: .7rem; opacity: .7; }
+.tag-input-container .tag-badge .tag-remove:hover { opacity: 1; }
+.tag-input-container input { background: transparent; border: none; outline: none; color: var(--text); flex: 1; min-width: 80px; font-size: .85rem; padding: 2px 0; }
+
+/* Eye toggle for password inputs */
+.input-group .btn-toggle-pw { background: var(--bg-dark); border: 1px solid var(--border); border-left: none; color: #94a3b8; }
+.input-group .btn-toggle-pw:hover { color: #f8fafc; background: rgba(255,255,255,.05); }
+.input-group .form-control-custom { border-right: none; }

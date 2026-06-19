@@ -1,0 +1,62 @@
+<h4 class="mb-4">Settings</h4>
+
+<!-- Change Username -->
+<div class="card-custom p-4 mb-3">
+    <h6 class="mb-3"><i class="bi bi-person me-2"></i>Ubah Username</h6>
+    <form id="changeUsernameForm" onsubmit="changeUsername(event)">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label text-muted-custom">Username Saat Ini</label>
+                <input type="text" class="form-control form-control-custom" id="currentUsername" readonly>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted-custom">Username Baru</label>
+                <input type="text" class="form-control form-control-custom" id="newUsername" placeholder="Minimal 3 karakter" required minlength="3">
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-blue w-100">Ubah Username</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Change Password -->
+<div class="card-custom p-4 mb-3">
+    <h6 class="mb-3"><i class="bi bi-key me-2"></i>Ubah Password</h6>
+    <form id="changePasswordForm" onsubmit="changePassword(event)">
+        <!-- Old password field (shown only if has_changed_password is true) -->
+        <div id="oldPasswordRow" class="row g-3 mb-3" style="display:none;">
+            <div class="col-md-12">
+                <label class="form-label text-muted-custom">Password Saat Ini</label>
+                <div class="input-group">
+                    <input type="password" class="form-control form-control-custom" id="oldPassword">
+                    <button type="button" class="btn btn-toggle-pw" onclick="togglePw('oldPassword', this)"><i class="bi bi-eye"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-5">
+                <label class="form-label text-muted-custom">Password Baru</label>
+                <div class="input-group">
+                    <input type="password" class="form-control form-control-custom" id="newPassword" required minlength="8" oninput="updatePasswordStrength()">
+                    <button type="button" class="btn btn-toggle-pw" onclick="togglePw('newPassword', this)"><i class="bi bi-eye"></i></button>
+                </div>
+                <div id="passwordStrength" class="mt-1"></div>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label text-muted-custom">Konfirmasi Password</label>
+                <div class="input-group">
+                    <input type="password" class="form-control form-control-custom" id="confirmPassword" required minlength="8" oninput="checkPasswordMatch()">
+                    <button type="button" class="btn btn-toggle-pw" onclick="togglePw('confirmPassword', this)"><i class="bi bi-eye"></i></button>
+                </div>
+                <div id="passwordMatch" class="mt-1"></div>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-blue w-100" id="btnChangePassword">Ubah Password</button>
+            </div>
+        </div>
+        <div class="mt-2 text-muted-custom" style="font-size:.72rem;">
+            <i class="bi bi-info-circle me-1"></i>Password minimal 8 karakter, mengandung huruf besar, huruf kecil, dan angka.
+        </div>
+    </form>
+</div>

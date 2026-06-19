@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">Providers</h4>
+    <button class="btn btn-blue" onclick="openProviderModal()"><i class="bi bi-plus-lg me-1"></i>Tambah Provider</button>
+</div>
+<div class="card-custom">
+    <div class="table-responsive">
+        <table class="table table-custom table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Base URL</th>
+                    <th>Model</th>
+                    <th>API Key</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th style="width:200px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="providersTable"><tr><td colspan="8" class="text-center text-muted-custom">Memuat...</td></tr></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- MODAL: Add/Edit Provider -->
+<div class="modal fade" id="providerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-content-custom">
+            <div class="modal-header modal-header-custom">
+                <h5 class="modal-title" id="providerModalTitle">Tambah Provider</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="providerId">
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Nama</label>
+                    <input type="text" class="form-control form-control-custom" id="providerName" placeholder="e.g. Qoder Production" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Base URL</label>
+                    <input type="url" class="form-control form-control-custom" id="providerBaseURL" placeholder="https://api.example.com/v1" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Models</label>
+                    <div class="tag-input-container" id="providerModelTags" onclick="this.querySelector('input').focus()">
+                        <input type="text" id="providerModelInput" placeholder="Type model + Enter" onkeydown="handleModelTagKey(event)">
+                    </div>
+                    <div class="text-muted-custom mt-1" style="font-size:.7rem;">Press Enter or comma to add a model</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">API Key (optional)</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control form-control-custom" id="providerAPIKey" placeholder="sk-...">
+                        <button type="button" class="btn btn-toggle-pw" onclick="togglePw('providerAPIKey', this)"><i class="bi bi-eye"></i></button>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Priority (1 = highest)</label>
+                    <input type="number" class="form-control form-control-custom" id="providerPriority" value="1" min="1">
+                </div>
+            </div>
+            <div class="modal-footer modal-footer-custom">
+                <button type="button" class="btn btn-outline-blue" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-blue" onclick="saveProvider()">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Test Provider Result -->
+<div class="modal fade" id="testResultModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-content-custom">
+            <div class="modal-header modal-header-custom">
+                <h5 class="modal-title" id="testResultTitle">Test Result</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="testResultSummary" class="mb-3"></div>
+                <div id="testResultLogs"></div>
+            </div>
+            <div class="modal-footer modal-footer-custom">
+                <button type="button" class="btn btn-outline-blue" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>

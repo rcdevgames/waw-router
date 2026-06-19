@@ -1,0 +1,109 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">API Keys</h4>
+    <button class="btn btn-blue" onclick="openAPIKeyModal()"><i class="bi bi-plus-lg me-1"></i>Buat API Key</button>
+</div>
+<div class="row g-3" id="apikeysGrid"></div>
+<div class="d-flex justify-content-center align-items-center gap-3 mt-4" id="apikeysPagination">
+    <button class="btn btn-outline-blue btn-sm-custom" id="apiKeyPrevBtn" onclick="apiKeyPrevPage()" disabled><i class="bi bi-chevron-left"></i> Prev</button>
+    <span class="text-muted-custom" id="apiKeyPageInfo" style="font-size:.85rem;">Page 1</span>
+    <button class="btn btn-outline-blue btn-sm-custom" id="apiKeyNextBtn" onclick="apiKeyNextPage()">Next <i class="bi bi-chevron-right"></i></button>
+</div>
+
+<!-- MODAL: Add API Key -->
+<div class="modal fade" id="apiKeyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-content-custom">
+            <div class="modal-header modal-header-custom">
+                <h5 class="modal-title">Buat API Key</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Nama</label>
+                    <input type="text" class="form-control form-control-custom" id="apiKeyName" placeholder="e.g. Production Key" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Models</label>
+                    <div id="apiKeyModelsGroup" class="d-flex flex-wrap gap-3 p-3 rounded" style="background:var(--bg-dark);border:1px solid var(--border);">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Daily Limit (0 = unlimited)</label>
+                    <input type="number" class="form-control form-control-custom" id="apiKeyDailyLimit" value="0" min="0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Token Limit (0 = unlimited)</label>
+                    <input type="number" class="form-control form-control-custom" id="apiKeyTokenLimit" value="0" min="0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Expired Date (optional)</label>
+                    <input type="date" class="form-control form-control-custom" id="apiKeyExpiresAt">
+                </div>
+            </div>
+            <div class="modal-footer modal-footer-custom">
+                <button type="button" class="btn btn-outline-blue" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-blue" onclick="createAPIKey()">Buat API Key</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Show API Key (one-time) -->
+<div class="modal fade" id="apiKeyShowModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-content-custom">
+            <div class="modal-header modal-header-custom">
+                <h5 class="modal-title text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Simpan API Key Anda</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-warning">API key ini tidak bisa dilihat lagi setelah jendela ini ditutup!</p>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">API Key Anda</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control form-control-custom" id="apiKeyDisplay" readonly>
+                        <button type="button" class="btn btn-outline-blue" onclick="copyText('apiKeyDisplay', this)"><i class="bi bi-copy"></i></button>
+                    </div>
+                </div>
+                <p class="text-muted-custom mb-0" style="font-size:.75rem;">
+                    Gunakan key ini sebagai Bearer token di header Authorization: <code>Bearer &lt;your-key&gt;</code>
+                </p>
+            </div>
+            <div class="modal-footer modal-footer-custom">
+                <button type="button" class="btn btn-blue" onclick="closeAPIKeyShowModal()">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Edit API Key -->
+<div class="modal fade" id="apiKeyEditModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-content-custom">
+            <div class="modal-header modal-header-custom">
+                <h5 class="modal-title">Edit API Key</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editApiKeyId">
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Daily Limit (0 = unlimited)</label>
+                    <input type="number" class="form-control form-control-custom" id="editApiKeyDailyLimit" value="0" min="0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Token Limit (0 = unlimited)</label>
+                    <input type="number" class="form-control form-control-custom" id="editApiKeyTokenLimit" value="0" min="0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted-custom">Expired Date (leave empty for no expiry)</label>
+                    <input type="date" class="form-control form-control-custom" id="editApiKeyExpiresAt">
+                </div>
+            </div>
+            <div class="modal-footer modal-footer-custom">
+                <button type="button" class="btn btn-outline-blue" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-blue" onclick="updateAPIKey()">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>

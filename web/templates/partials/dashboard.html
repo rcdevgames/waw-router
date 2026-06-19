@@ -1,0 +1,84 @@
+<h4 class="mb-4">Dashboard</h4>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card-custom p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="background:rgba(59,130,246,.15); width:48px; height:48px;">
+                    <i class="bi bi-cloud text-primary" style="font-size:1.5rem;"></i>
+                </div>
+                <div>
+                    <div class="text-muted-custom" style="font-size:.75rem;">Total Providers</div>
+                    <div class="fw-bold" id="statProviders" style="font-size:1.5rem;">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-custom p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="background:rgba(22,163,74,.15); width:48px; height:48px;">
+                    <i class="bi bi-check-circle text-success" style="font-size:1.5rem;"></i>
+                </div>
+                <div>
+                    <div class="text-muted-custom" style="font-size:.75rem;">Active Providers</div>
+                    <div class="fw-bold text-success" id="statActive" style="font-size:1.5rem;">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-custom p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="background:rgba(168,85,247,.15); width:48px; height:48px;">
+                    <i class="bi bi-key text-warning" style="font-size:1.5rem;"></i>
+                </div>
+                <div>
+                    <div class="text-muted-custom" style="font-size:.75rem;">API Key Active</div>
+                    <div class="fw-bold" id="statApiKeys" style="font-size:1.5rem;">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card-custom p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="background:rgba(6,182,212,.15); width:48px; height:48px;">
+                    <i class="bi bi-send text-info" style="font-size:1.5rem;"></i>
+                </div>
+                <div>
+                    <div class="text-muted-custom" style="font-size:.75rem;">Total Requests</div>
+                    <div class="fw-bold" id="statTotalReqs" style="font-size:1.5rem;">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-custom p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="background:rgba(249,115,22,.15); width:48px; height:48px;">
+                    <i class="bi bi-cpu" style="font-size:1.5rem; color:#f97316;"></i>
+                </div>
+                <div>
+                    <div class="text-muted-custom" style="font-size:.75rem;">Total Tokens Used</div>
+                    <div class="fw-bold" id="statTotalTokens" style="font-size:1.5rem;">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card-custom p-4 mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h6 class="mb-0"><i class="bi bi-plug me-2"></i>Base Endpoint</h6>
+        <button class="btn btn-outline-blue btn-sm-custom" onclick="copyText('proxyEndpoint', this)"><i class="bi bi-copy me-1"></i>Copy</button>
+    </div>
+    <div id="proxyEndpoint" class="rounded px-3 py-2 mb-3" style="font-family:monospace;font-size:.85rem;background:var(--bg-dark);color:#60a5fa;overflow-x:auto;white-space:nowrap;">/v1</div>
+    <div class="d-flex flex-wrap gap-2 mb-2">
+        <span class="badge" style="background:#10a37f;font-size:.72rem;"><i class="bi bi-check-circle me-1"></i>OpenAI Compatible</span>
+        <span class="badge" style="background:#d97757;font-size:.72rem;"><i class="bi bi-check-circle me-1"></i>Anthropic Compatible</span>
+    </div>
+    <p class="text-muted-custom mb-0" style="font-size:.78rem;">
+        Kirim request POST ke <code>/v1/chat/completions</code> (OpenAI) atau <code>/v1/messages</code> (Anthropic). Proxy otomatis mengkonversi format Anthropic ke OpenAI sebelum diteruskan ke provider.
+    </p>
+</div>
